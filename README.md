@@ -20,6 +20,19 @@ Here are some ideas to get you started:
 
 我关注两个问题。业务指标的变化能否用数据解释？模型给出的结论能否逐步核对？下面的项目使用公开数据，支持 CPU 本地复现。
 
+### [多轮 Agent · 对话、工具与故障恢复](https://github.com/itcast-Fff/decision-science-lab/tree/main/journey)
+
+用公开对话验证模型能否记住用户要求，结合本地时刻表和模拟回执检验最终操作。支持 CPU 实时推理及离线回放。
+
+| 方向 | 项目和结果 |
+| :--- | :--- |
+| [多轮评测](https://github.com/itcast-Fff/decision-science-lab/blob/main/journey/EVALUATION.md) | MultiWOZ 2.2 的 489 段对话中，规则方案有 246 段终态完全正确，完整方案为 291 段。提供逐轮回放、消融和按对话配对的区间估计。 |
+| [工具规划](https://github.com/itcast-Fff/decision-science-lab/blob/main/journey/results/compact_plan_summary.csv) | 32 个固定模拟案例共 168 步。改用状态摘要、工具名与示例后，本地 Qwen 需要程序纠正的工具建议从 127 次降到 26 次。 |
+| [执行与恢复](https://github.com/itcast-Fff/decision-science-lab/blob/main/journey/tools.py) | 查车、报价、确认、模拟写入、回查和核验。SQLite 记录检查点和幂等键，覆盖超时、过期与回执丢失。对话预测条件下有 204/271 个任务通过最终凭证核验。 |
+| [中文订单追问](https://github.com/itcast-Fff/decision-science-lab/tree/main/field_agent) | 连续追问月份、州和指标，支持贡献分解及只读 SQL 核对。Olist 订单上的 54 组四轮模板均通过回归测试。 |
+
+[本机演示与复现](https://github.com/itcast-Fff/decision-science-lab/tree/main/journey) · [给其他模型打分](https://github.com/itcast-Fff/decision-science-lab/blob/main/agent_eval/score_dialogues.py) · [故障消融](https://github.com/itcast-Fff/decision-science-lab/blob/main/journey/results/faults.csv) · [测试](https://github.com/itcast-Fff/decision-science-lab/tree/main/journey_tests)
+
 ### [数据与 Agent 工作台](https://github.com/itcast-Fff/decision-science-lab/blob/main/LAB.md)
 
 [下载项目](https://github.com/itcast-Fff/decision-science-lab/archive/refs/heads/main.zip) · [Windows 与 CPU 复现](https://github.com/itcast-Fff/decision-science-lab/blob/main/LAB.md) · [自动化测试](https://github.com/itcast-Fff/decision-science-lab/tree/main/lab_tests)
