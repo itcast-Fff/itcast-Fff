@@ -16,11 +16,23 @@ Here are some ideas to get you started:
 -->
 
 <!-- decision-science-lab:begin -->
-## 应用统计 · 数据科学与算法
+## 应用统计 · 数据科学与 AI Agent
 
-我用统计建模和机器学习研究电商履约、推荐排序、搜索广告与产品实验，也在探索如何让本地大模型回答能用 SQL 核对的业务问题。
+我关注两个问题。业务指标的变化能否用数据解释？模型给出的结论能否逐步核对？下面的项目使用公开数据，支持 CPU 本地复现。
 
-### [Decision Science Lab](https://github.com/itcast-Fff/decision-science-lab)
+### [数据与 Agent 工作台](https://github.com/itcast-Fff/decision-science-lab/blob/main/LAB.md)
+
+[下载项目](https://github.com/itcast-Fff/decision-science-lab/archive/refs/heads/main.zip) · [Windows 与 CPU 复现](https://github.com/itcast-Fff/decision-science-lab/blob/main/LAB.md) · [自动化测试](https://github.com/itcast-Fff/decision-science-lab/tree/main/lab_tests)
+
+| 方向 | 作品 | 离线结果 |
+| :--- | :--- | :--- |
+| 数据分析 | [电商履约诊断](https://github.com/itcast-Fff/decision-science-lab/tree/main/delivery_risk#月度服务结果诊断) | 复核 19 个月的订单，发现 2018 年 3 月有 168 单在承诺日当天签收。按自然日统计，晚到率从 21.36% 修正为 18.96%。 |
+| 数据科学 | [随机实验设计与复盘](https://github.com/itcast-Fff/decision-science-lab/tree/main/experiment_lab) | 对 6.4 万名客户进行实验分析。2,000 次 A/A 模拟中，四次查看遇显著即停的误报率为 11.70%，校正后为 3.05%。 |
+| Agent 评测 | [财报工具调用与错误分析](https://github.com/itcast-Fff/decision-science-lab/tree/main/agent_eval) | 140 道 FinQA 单步题，计算器组答对 57 道，增加参数和年份检查后答对 66 道。轻量分类器配合计算器答对 72 道。 |
+| Agent 应用 | [订单分析助手](https://github.com/itcast-Fff/decision-science-lab/tree/main/field_agent) | 中文提问后执行只读 SQL，核对环比与各州贡献并导出简报。自编回归题中完成 28/30 道可答题，拦截 12/12 道范围外请求。 |
+| 检索增强问答 | [企业财报证据检索](https://github.com/itcast-Fff/decision-science-lab/tree/main/report_rag) | 在 FinQA 开发集 883 题上比较 6 种方案，页内 Recall@3 从 BM25 的 69.36% 升至 84.49%。去掉结构等特征后降至 74.29%。 |
+
+### [更多数据科学与算法项目](https://github.com/itcast-Fff/decision-science-lab)
 
 | 项目 | 数据与方法 | 主要发现 |
 | :--- | :--- | :--- |
